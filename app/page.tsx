@@ -11,9 +11,9 @@ import Link from "next/link";
 const experiments = [
   {
     title: "YES Lab",
-    description: "Yield Entropy Synthesis Lab is a quantitative ecosystem engineered to synthesize order from market entropy, transforming volatility into sustainable yield.",
+    description: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench and system-level product suite.",
     link: "https://yeslab.app",
-    tags: ["AI", "Quant", "Trading", "Crypto", "Research"],
+    tags: ["AI Native", "Quant", "Trading", "Crypto", "Research"],
     borderColor: "blue" as const
   },
   {
