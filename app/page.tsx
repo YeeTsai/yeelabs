@@ -11,7 +11,7 @@ import Link from "next/link";
 const experiments = [
   {
     title: "YES Lab",
-    description: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench and system-level product suite.",
+    description: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench.",
     link: "https://yeslab.app",
     tags: ["AI Native", "Quant", "Trading", "Crypto", "Research"],
     borderColor: "blue" as const
