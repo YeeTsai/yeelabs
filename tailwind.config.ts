@@ -10,10 +10,13 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        // Legacy key names kept to avoid a repo-wide rename; values are the
+        // muted punk palette: cyan = signal orange accent, green = acid sage,
+        // blue = warm stone neutral.
         neon: {
-          cyan: "#00f3ff",
-          blue: "#2d5af6",
-          green: "#0aff00",
+          cyan: "#f0643c",
+          blue: "#a39d92",
+          green: "#aec46b",
         },
       },
       fontFamily: {

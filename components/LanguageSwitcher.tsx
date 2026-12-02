@@ -43,7 +43,7 @@ export default function LanguageSwitcher() {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={handleToggle}
-      className="ml-4 px-3 py-1 rounded-md border border-cyan-500/30 bg-black/50 text-cyan-400 font-mono text-sm hover:bg-cyan-900/20 hover:text-cyan-300 transition-colors uppercase tracking-wider"
+      className="ml-4 px-3 py-1 rounded-md border border-white/15 bg-black/50 text-gray-400 font-mono text-sm hover:border-neon-cyan/50 hover:text-neon-cyan transition-colors uppercase tracking-wider"
     >
       [{language === "en" ? "EN" : "ZH"}]
     </motion.button>

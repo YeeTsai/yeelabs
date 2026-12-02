@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import TypingEffect from "@/components/TypingEffect";
 import CyberCard from "@/components/CyberCard";
 import EngineCard from "@/components/EngineCard";
-import NextImage from "next/image";
+import LogoMark from "@/components/LogoMark";
 import { ArrowRight, Terminal } from "lucide-react";
 import Link from "next/link";
 
@@ -57,8 +57,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen snap-start flex items-center justify-center pt-16">
         {/* Background Gradients */}
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/20 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-neon-blue/20 rounded-full blur-[128px]" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[128px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-neon-blue/10 rounded-full blur-[128px]" />
 
         <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center z-10">
           <div className="space-y-6">
@@ -71,7 +71,7 @@ export default function Home() {
                 SYSTEM.INIT_SEQUENCE()
               </h2>
               <h1 className="text-5xl md:text-7xl font-bold font-orbitron leading-tight text-white mb-4">
-                YEE <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-blue">LABS</span>
+                YEE <span className="text-neon-cyan">LABS</span>
               </h1>
               <div className="mb-6 space-y-2">
                 <p className="text-xl md:text-2xl text-gray-300 font-light">
@@ -108,13 +108,8 @@ export default function Home() {
           >
             {/* Hero Logo */}
             <motion.div
-              animate={{ 
-                scale: [1, 1.05, 1],
-                filter: [
-                  "drop-shadow(0 0 15px rgba(0, 243, 255, 0.3)) brightness(1)",
-                  "drop-shadow(0 0 25px rgba(0, 243, 255, 0.5)) brightness(1.2)",
-                  "drop-shadow(0 0 15px rgba(0, 243, 255, 0.3)) brightness(1)"
-                ]
+              animate={{
+                scale: [1, 1.05, 1]
               }}
               transition={{
                 duration: 3,
@@ -122,15 +117,9 @@ export default function Home() {
                 repeat: Infinity,
                 repeatType: "reverse"
               }}
-              className="relative w-48 md:w-64 aspect-square"
+              className="w-32 md:w-40 aspect-square"
             >
-               <NextImage
-                 src="/logo.png"
-                 alt="Reactor Logo"
-                 fill
-                 className="object-contain mix-blend-screen"
-                 priority
-               />
+               <LogoMark className="w-full h-full" />
             </motion.div>
 
             <TypingEffect />
@@ -239,13 +228,8 @@ export default function Home() {
               className="glass p-8 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center gap-8"
             >
                {/* Avatar */}
-               <div className="relative w-32 h-32 shrink-0 rounded-full overflow-hidden border-2 border-neon-cyan shadow-[0_0_20px_rgba(0,243,255,0.3)] bg-black">
-                 <NextImage
-                   src="/logo.png"
-                   alt="Alchemist Avatar"
-                   fill
-                   className="object-cover mix-blend-screen scale-110"
-                 />
+               <div className="w-32 h-32 shrink-0 rounded-full border-2 border-white/20 bg-black flex items-center justify-center">
+                 <LogoMark className="w-16 h-16" />
                </div>
 
                {/* Content */}

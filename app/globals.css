@@ -2,13 +2,13 @@
 @config "../tailwind.config.ts";
 
 :root {
-  --background: #050505;
-  --foreground: #ededed;
-  
-  /* Cyberpunk Palette (mapped to tailwind config via CSS vars if needed, or directly used) */
-  --neon-cyan: #00f3ff;
-  --neon-blue: #2d5af6;
-  --neon-green: #0aff00;
+  --background: #0b0b0a;
+  --foreground: #e6e2d9;
+
+  /* Muted punk palette (mirrors tailwind.config.ts `neon` values) */
+  --neon-cyan: #f0643c;
+  --neon-blue: #a39d92;
+  --neon-green: #aec46b;
 }
 
 /* Custom Scrollbar */
@@ -16,14 +16,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505; 
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2d5af6; 
+  background: #3a3834;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f3ff; 
+  background: var(--neon-cyan);
 }
 
 body {
@@ -34,7 +34,7 @@ body {
 
 /* Utilities for glassmorphism if not using Tailwind utilities directly */
 .glass {
-  background: rgba(5, 5, 5, 0.7);
+  background: rgba(11, 11, 10, 0.7);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(45, 90, 246, 0.3);
+  border-bottom: 1px solid rgba(230, 226, 217, 0.15);
 }

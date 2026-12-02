@@ -22,9 +22,9 @@ export default function CyberCard({
 }: CyberCardProps) {
   
   const borderColors = {
-    cyan: "border-neon-cyan group-hover:shadow-[0_0_20px_#00f3ff]",
-    blue: "border-neon-blue group-hover:shadow-[0_0_20px_#2d5af6]",
-    green: "border-neon-green group-hover:shadow-[0_0_20px_#0aff00]",
+    cyan: "border-neon-cyan",
+    blue: "border-neon-blue",
+    green: "border-neon-green",
   };
 
   const textColor = {
