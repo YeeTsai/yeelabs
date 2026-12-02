@@ -40,7 +40,8 @@ export default function AboutPage() {
                 Internet Finance, and deeply into the Crypto/DeFi revolution.
              </p>
              <p>
-                I actively contribute to the blockchain ecosystem, most notably as a co-author of the <strong className="text-white">ERC-3525</strong> standard, 
+                I actively contribute to the blockchain ecosystem, most notably as the author of <strong className="text-white">ERC-8527</strong>,
+                which gives every ERC-20 token unit a serial-numbered identity, and a co-author of the <strong className="text-white">ERC-3525</strong> standard,
                 which introduced Semi-Fungible Tokens to Ethereum. Currently exploring the intersection of <span className="text-neon-green">AI Agents</span> and Crypto protocols.
              </p>
              <div className="grid md:grid-cols-2 gap-6 pt-4">

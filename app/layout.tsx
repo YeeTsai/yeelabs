@@ -22,7 +22,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "YEE Labs | Yotta · Epoch · Epsilon",
-  description: "Personal Tech Hub of a Senior Blockchain Architect & ERC-3525 Co-author.",
+  description: "Personal Tech Hub of a Senior Blockchain Architect, ERC-8527 Author & ERC-3525 Co-author.",
   icons: {
     icon: "/favicon.ico", // Ensure favicon exists or use default
   },

@@ -1,6 +1,7 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import "katex/dist/katex.min.css"; 
 
@@ -20,7 +21,8 @@ const components = {
 
 const options = {
   mdxOptions: {
-    remarkPlugins: [remarkMath],
+    // singleTilde off: older posts use "~" for ranges and paths, which must not become strikethrough.
+    remarkPlugins: [remarkMath, [remarkGfm, { singleTilde: false }]],
     rehypePlugins: [
       rehypeKatex,
       [

@@ -10,11 +10,25 @@ import Link from "next/link";
 
 const experiments = [
   {
+    title: "YEE Labs AI",
+    description: "The AI arm of YEE Labs: AI-native products where intelligence, capital markets, and learning meet.",
+    link: "https://yeelabs.ai",
+    tags: ["AI Native", "Products", "Lab"],
+    borderColor: "cyan" as const
+  },
+  {
     title: "YES Lab",
     description: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench.",
     link: "https://yeslab.app",
     tags: ["AI Native", "Quant", "Trading", "Crypto", "Research"],
     borderColor: "blue" as const
+  },
+  {
+    title: "ERC-8527",
+    description: "Serial-Numbered ERC-20 Tokens. Gives every token unit an identity for precise transfers and full traceability.",
+    link: "https://eips.ethereum.org/EIPS/eip-8527",
+    tags: ["Standard", "ERC-20", "Ethereum"],
+    borderColor: "green" as const
   },
   {
     title: "ERC-3525",
@@ -235,7 +249,7 @@ export default function Home() {
                {/* Content */}
                <div className="flex-1 text-center md:text-left space-y-4">
                   <p className="text-xl text-white font-light">
-                    Senior Architect & <span className="text-neon-green font-bold">ERC-3525</span> Co-author.
+                    Senior Architect, <span className="text-neon-green font-bold">ERC-8527</span> Author & <span className="text-neon-green font-bold">ERC-3525</span> Co-author.
                   </p>
                   <p className="text-gray-400">
                     Obsessed with the intersection of <span className="text-white">AI</span>, <span className="text-white">Crypto</span>, and <span className="text-white">Finance</span>.
