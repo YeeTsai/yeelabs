@@ -9,7 +9,7 @@ interface FilteredPostListProps {
   posts: PostData[];
   basePath: "/blog" | "/library";
   type: "blog" | "library";
-  emptyMessage: string;
+  emptyMessage: { en: string; zh: string };
 }
 
 export default function FilteredPostList({ posts, basePath, type, emptyMessage }: FilteredPostListProps) {
@@ -34,8 +34,8 @@ export default function FilteredPostList({ posts, basePath, type, emptyMessage }
     <div className="space-y-12">
       <AnimatePresence mode="popLayout">
         {filteredPosts.map((post) => {
-          const title = post.meta.title || "Untitled";
-          const date = post.meta.date || "Unknown Date";
+          const title = post.meta.title || (language === "zh" ? "无标题" : "Untitled");
+          const date = post.meta.date || (language === "zh" ? "日期未知" : "Unknown Date");
           const excerpt = post.meta.excerpt || "";
           const tags = post.meta.tags || [];
           const slugPath = `${basePath}/${post.slug.join("/")}`;
@@ -89,7 +89,7 @@ export default function FilteredPostList({ posts, basePath, type, emptyMessage }
           animate={{ opacity: 1 }}
           className="text-gray-500 font-mono"
         >
-          {emptyMessage} ({language === "en" ? "English" : "Chinese"})
+          {language === "en" ? `${emptyMessage.en} (English)` : `${emptyMessage.zh}（中文）`}
         </motion.p>
       )}
     </div>

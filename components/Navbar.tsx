@@ -8,16 +8,18 @@ import { Terminal } from "lucide-react";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
+import { useLanguage } from "@/app/context/LanguageContext";
 
 const navItems = [
-  { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
-  { name: "Library", path: "/library" },
-  { name: "About", path: "/#about" },
+  { name: { en: "Home", zh: "首页" }, path: "/" },
+  { name: { en: "Blog", zh: "博客" }, path: "/blog" },
+  { name: { en: "Library", zh: "图书馆" }, path: "/library" },
+  { name: { en: "About", zh: "关于" }, path: "/#about" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { language } = useLanguage();
 
   return (
     <nav className="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-black/50 border-b border-white/10">
@@ -44,7 +46,7 @@ export default function Navbar() {
                   isActive ? "text-neon-cyan" : "text-gray-400 hover:text-white"
                 )}
               >
-                {item.name}
+                {item.name[language]}
                 {isActive && (
                   <motion.div
                     layoutId="navbar-indicator"

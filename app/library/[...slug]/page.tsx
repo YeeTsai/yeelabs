@@ -2,6 +2,7 @@ import { getAllLibraryPosts, getLibraryPostBySlug } from "@/lib/library";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Localized from "@/components/Localized";
 
 // Generate static params for all posts
 export async function generateStaticParams() {
@@ -35,7 +36,7 @@ export default async function LibraryPostPage({ params }: { params: Promise<{ sl
       <div className="max-w-3xl mx-auto">
         <header className="mb-12 border-b border-white/10 pb-8">
            <div className="flex gap-4 mb-4 font-mono text-sm text-neon-green">
-              {post.meta.author && <span className="text-white/80">By {post.meta.author}</span>}
+              {post.meta.author && <span className="text-white/80"><Localized en="By " zh="作者：" />{post.meta.author}</span>}
               <span className="text-gray-500">|</span>
               <time>{post.meta.date}</time>
               <span>// {post.meta.tags?.join(", ")}</span>
@@ -50,7 +51,7 @@ export default async function LibraryPostPage({ params }: { params: Promise<{ sl
            )}
            {post.meta.source && (
              <div className="mt-4">
-               <span className="text-gray-500 font-mono text-sm">Source: </span>
+               <span className="text-gray-500 font-mono text-sm"><Localized en="Source: " zh="来源：" /></span>
                <a href={post.meta.source} target="_blank" rel="noopener noreferrer" className="text-neon-cyan hover:text-white transition-colors text-sm font-mono break-all">
                  {post.meta.source}
                </a>

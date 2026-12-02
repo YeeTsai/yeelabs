@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-type Language = "en" | "zh";
+export type Language = "en" | "zh";
 
 interface LanguageContextType {
   language: Language;
@@ -22,6 +22,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       setLanguageState(savedLang);
     }
   }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+  }, [language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

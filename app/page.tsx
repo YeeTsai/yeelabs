@@ -7,53 +7,75 @@ import EngineCard from "@/components/EngineCard";
 import LogoMark from "@/components/LogoMark";
 import { ArrowRight, Terminal } from "lucide-react";
 import Link from "next/link";
+import { useLanguage } from "@/app/context/LanguageContext";
 
 const experiments = [
   {
     title: "YEE Labs AI",
-    description: "The AI arm of YEE Labs: AI-native products where intelligence, capital markets, and learning meet.",
+    description: {
+      en: "The AI arm of YEE Labs: AI-native products where intelligence, capital markets, and learning meet.",
+      zh: "YEE Labs 的 AI 分支：打造 AI 原生产品，聚焦智能、交易市场与学习的交叉地带。",
+    },
     link: "https://yeelabs.ai",
     tags: ["AI Native", "Products", "Lab"],
     borderColor: "cyan" as const
   },
   {
     title: "YES Lab",
-    description: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench.",
+    description: {
+      en: "YES Lab is positioned as a next-generation, AI-native quantitative engineering workbench.",
+      zh: "AI 原生的量化工程工作台，面向量化研究与交易的新一代工作台。",
+    },
     link: "https://yeslab.app",
     tags: ["AI Native", "Quant", "Trading", "Crypto", "Research"],
     borderColor: "blue" as const
   },
   {
     title: "ERC-8527",
-    description: "Serial-Numbered ERC-20 Tokens. Gives every token unit an identity for precise transfers and full traceability.",
+    description: {
+      en: "Serial-Numbered ERC-20 Tokens. Gives every token unit an identity for precise transfers and full traceability.",
+      zh: "带冠字号的 ERC-20：为每个代币单位赋予独立身份，实现精确转移与全程追溯。",
+    },
     link: "https://eips.ethereum.org/EIPS/eip-8527",
     tags: ["Standard", "ERC-20", "Ethereum"],
     borderColor: "green" as const
   },
   {
     title: "ERC-3525",
-    description: "Redefining Digital Assets with Semi-Fungible Tokens. Adopted in Finance, Gaming, and RWA sectors.",
+    description: {
+      en: "Redefining Digital Assets with Semi-Fungible Tokens. Adopted in Finance, Gaming, and RWA sectors.",
+      zh: "以半同质化代币重新定义数字资产，已应用于金融、游戏和 RWA 领域。",
+    },
     link: "https://eips.ethereum.org/EIPS/eip-3525",
     tags: ["Standard", "Research", "Ethereum"],
     borderColor: "green" as const
   },
   {
     title: "Solv Protocol",
-    description: "Building the Bitcoin Economy. Bitcoin-native DeFi ecosystem ($1B+ TVL).",
+    description: {
+      en: "Building the Bitcoin Economy. Bitcoin-native DeFi ecosystem ($1B+ TVL).",
+      zh: "构建比特币经济。比特币原生的 DeFi 生态（TVL 超 10 亿美元）。",
+    },
     link: "https://solv.finance",
     tags: ["DeFi", "Bitcoin", "Smart Contracts"],
     borderColor: "cyan" as const
   },
   {
     title: "DictateChinese",
-    description: "Chinese dictation practice for families raising kids abroad, with spaced review of missed words.",
+    description: {
+      en: "Chinese dictation practice for families raising kids abroad, with spaced review of missed words.",
+      zh: "面向海外华裔家庭的中文听写工具，写错的词按遗忘曲线重新排进听写。",
+    },
     link: "https://tingxie.yeelabs.ai",
     tags: ["Chinese", "Handwriting", "Family", "Beta"],
     borderColor: "green" as const
   },
   {
     title: "Spelling Assistant",
-    description: "English spelling dictation and vocabulary practice, with word lists for any topic.",
+    description: {
+      en: "English spelling dictation and vocabulary practice, with word lists for any topic.",
+      zh: "英语听写与单词助手：任何主题都能出词表，按你要考的那套拼写来练。",
+    },
     link: "https://spelling.yeelabs.ai",
     tags: ["English", "Spelling", "Exam Prep", "Invite Only"],
     borderColor: "blue" as const
@@ -71,6 +93,9 @@ const experiments = [
 ];
 
 export default function Home() {
+  const { language } = useLanguage();
+  const zh = language === "zh";
+
   return (
     <div className="flex flex-col gap-24 pb-20 overflow-hidden">
       
@@ -95,12 +120,22 @@ export default function Home() {
               </h1>
               <div className="mb-6 space-y-2">
                 <p className="text-xl md:text-2xl text-gray-300 font-light">
-                   Scale to <span className="text-white font-bold">Yotta</span>. 
-                   Learn in <span className="text-white font-bold">Epochs</span>. 
+                  {zh ? (
+                    <>
+                      规模至 <span className="text-white font-bold">Yotta</span>，迭代于 <span className="text-white font-bold">Epoch</span>，精确到 <span className="text-white font-bold">Epsilon</span>。
+                    </>
+                  ) : (
+                    <>
+                   Scale to <span className="text-white font-bold">Yotta</span>.
+                   Learn in <span className="text-white font-bold">Epochs</span>.
                    Precise to <span className="text-white font-bold">Epsilon</span>.
+                    </>
+                  )}
                 </p>
                 <p className="text-neon-green/80 font-mono text-sm md:text-base tracking-wide">
-                  &gt; A digital playground for experiments, whimsical ideas, and code alchemy.
+                  {zh
+                    ? "> 一个关于实验、奇思妙想与代码炼金术的数字游乐场。"
+                    : "> A digital playground for experiments, whimsical ideas, and code alchemy."}
                 </p>
               </div>
             </motion.div>
@@ -112,10 +147,10 @@ export default function Home() {
                className="flex gap-4 pt-4"
             >
               <a href="#core" className="px-6 py-3 bg-neon-cyan/10 border border-neon-cyan/50 text-neon-cyan rounded hover:bg-neon-cyan hover:text-black transition-all duration-300 font-bold tracking-wide">
-                ENTER THE LAB
+                {zh ? "进入实验室" : "ENTER THE LAB"}
               </a>
               <a href="/blog" className="px-6 py-3 border border-white/20 text-white rounded hover:border-white hover:bg-white/5 transition-all duration-300 font-bold tracking-wide flex items-center gap-2">
-                READ LOGS <ArrowRight className="w-4 h-4" />
+                {zh ? "阅读日志" : "READ LOGS"} <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>
           </div>
@@ -183,7 +218,9 @@ export default function Home() {
                    </p>
                 </div>
                 <p className="text-xl text-gray-300 font-light leading-relaxed max-w-lg">
-                  Enhanced-intelligence Engine for Super Individuals, the underlying intelligence engine by YEE Labs that turns AI into a force multiplier for individual capability and execution.
+                  {zh
+                    ? "为超级个体打造的增强智能引擎。作为 YEE Labs 的底层智能引擎，它让 AI 成为个人能力与执行力的放大器。"
+                    : "Enhanced-intelligence Engine for Super Individuals, the underlying intelligence engine by YEE Labs that turns AI into a force multiplier for individual capability and execution."}
                 </p>
             </motion.div>
 
@@ -212,7 +249,7 @@ export default function Home() {
         </motion.h2>
 
         <div className="grid md:grid-cols-2 gap-8">
-            {experiments.map((project, index) => (
+            {experiments.map(({ description, ...project }, index) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, y: 20 }}
@@ -221,7 +258,7 @@ export default function Home() {
                 transition={{ delay: index * 0.1 }}
                 className="h-48"
               >
-                <CyberCard {...project} />
+                <CyberCard {...project} description={description[language]} />
               </motion.div>
             ))}
         </div>
@@ -255,17 +292,29 @@ export default function Home() {
                {/* Content */}
                <div className="flex-1 text-center md:text-left space-y-4">
                   <p className="text-xl text-white font-light">
-                    Senior Architect, <span className="text-neon-green font-bold">ERC-8527</span> Author & <span className="text-neon-green font-bold">ERC-3525</span> Co-author.
+                    {zh ? (
+                      <>资深架构师，<span className="text-neon-green font-bold">ERC-8527</span> 作者，<span className="text-neon-green font-bold">ERC-3525</span> 联合作者。</>
+                    ) : (
+                      <>Senior Architect, <span className="text-neon-green font-bold">ERC-8527</span> Author & <span className="text-neon-green font-bold">ERC-3525</span> Co-author.</>
+                    )}
                   </p>
                   <p className="text-gray-400">
+                    {zh ? (
+                      <>
+                        专注于 <span className="text-white">AI</span>、<span className="text-white">加密</span>与<span className="text-white">金融</span>的交叉领域，探索数字价值与自主系统的边界。
+                      </>
+                    ) : (
+                      <>
                     Obsessed with the intersection of <span className="text-white">AI</span>, <span className="text-white">Crypto</span>, and <span className="text-white">Finance</span>.
                     Exploring the boundaries of digital value and autonomous systems.
+                      </>
+                    )}
                   </p>
                   
                   <div className="pt-4">
                      <Link href="/about" className="inline-flex items-center gap-2 text-neon-cyan hover:text-neon-green transition-colors font-mono text-sm">
                        <Terminal className="w-4 h-4" />
-                       <span>Full specs available in the Terminal.</span>
+                       <span>{zh ? "完整档案请见终端。" : "Full specs available in the Terminal."}</span>
                      </Link>
                   </div>
                </div>

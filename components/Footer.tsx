@@ -1,11 +1,12 @@
 import { Github, Twitter, Mail } from "lucide-react";
+import Localized from "@/components/Localized";
 
 export default function Footer() {
   return (
     <footer className="w-full py-8 mt-20 border-t border-white/10 bg-black/80 backdrop-blur-sm">
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="text-gray-500 text-sm font-mono">
-          © {new Date().getFullYear()} YEE Labs. All rights reserved.
+          © {new Date().getFullYear()} YEE Labs. <Localized en="All rights reserved." zh="保留所有权利。" />
         </div>
         
         <div className="flex items-center gap-6">
