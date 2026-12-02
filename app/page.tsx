@@ -45,12 +45,17 @@ const experiments = [
     borderColor: "cyan" as const
   },
   {
-    title: "IELTS Speaking Assistant",
-    description: "Your AI-powered partner for achieving your target band score. Prepare answers, practice pronunciation, and simulate the exam experience",
-    // link: "https://github.com/...", // Placeholder or link to github profile
-    link: "https://is.yeelabs.xyz",
-    tags: ["IELTS", "AI", "Speaking", "Education", "Pronunciation", "Speaking Practice"],
-    borderColor: "cyan" as const
+    title: "DictateChinese",
+    description: "Chinese dictation practice for families raising kids abroad, with spaced review of missed words.",
+    link: "https://tingxie.yeelabs.ai",
+    tags: ["Chinese", "Handwriting", "Family", "Beta"],
+    borderColor: "green" as const
+  },
+  {
+    title: "SpellingQueen",
+    description: "English word lists for any topic, spelled the way your exam wants them. Not public yet.",
+    tags: ["English", "Spelling", "Exam Prep", "Coming Soon"],
+    borderColor: "blue" as const
   }
 /*
   {
