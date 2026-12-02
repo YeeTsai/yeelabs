@@ -61,7 +61,7 @@ export default function EngineCard() {
           {/* First Copy */}
           <div className="flex flex-col">
             {LOGS.map((log, i) => (
-              <div key={`log-${i}`} className="px-4 py-0.5 whitespace-nowrap opacity-80 hover:opacity-100 hover:bg-neon-green/10 hover:text-white transition-all duration-150 cursor-crosshair">
+              <div key={`log-${i}`} className="px-4 py-0.5 whitespace-nowrap text-foreground opacity-80 hover:opacity-100 hover:bg-neon-green/10 hover:text-white transition-all duration-150 cursor-crosshair">
                 {log}
               </div>
             ))}
@@ -69,7 +69,7 @@ export default function EngineCard() {
           {/* Duplicate Copy for Seamless Loop */}
           <div className="flex flex-col">
             {LOGS.map((log, i) => (
-              <div key={`log-dup-${i}`} className="px-4 py-0.5 whitespace-nowrap opacity-80 hover:opacity-100 hover:bg-neon-green/10 hover:text-white transition-all duration-150 cursor-crosshair">
+              <div key={`log-dup-${i}`} className="px-4 py-0.5 whitespace-nowrap text-foreground opacity-80 hover:opacity-100 hover:bg-neon-green/10 hover:text-white transition-all duration-150 cursor-crosshair">
                 {log}
               </div>
             ))}

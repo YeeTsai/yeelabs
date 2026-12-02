@@ -16,6 +16,12 @@ const components = {
   blockquote: (props: any) => <blockquote {...props} className="border-l-4 border-neon-blue pl-4 py-2 my-4 bg-white/5 rounded-r italic text-gray-400" />,
   pre: (props: any) => <pre {...props} className="mb-6 rounded-lg overflow-x-auto border border-white/10" />,
   code: (props: any) => <code {...props} className="font-mono text-sm" />,
+  // Wide tables (e.g. ERC-8527 comparisons) scroll inside their own box instead of widening the page on mobile.
+  table: (props: any) => (
+    <div className="overflow-x-auto mb-6">
+      <table {...props} />
+    </div>
+  ),
   // Add more custom components if needed (e.g. Callout, Image)
 };
 

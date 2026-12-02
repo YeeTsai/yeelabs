@@ -31,8 +31,9 @@ export default function TypingEffect() {
   }, [currentCharIndex, fullText]);
 
   return (
-    <div className="font-mono text-neon-green text-lg md:text-xl lg:text-2xl p-6 rounded-lg bg-black/40 border border-white/5 backdrop-blur-sm inline-block text-left">
-      <pre>
+    <div className="font-mono text-foreground text-lg md:text-xl lg:text-2xl p-6 rounded-lg bg-black/40 border border-white/5 backdrop-blur-sm inline-block text-left">
+      {/* Reserve all lines up front so the content below doesn't shift while typing. */}
+      <pre className="min-h-[5lh]">
         <code>
           {displayedText}
           <motion.span

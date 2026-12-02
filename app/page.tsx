@@ -97,16 +97,16 @@ export default function Home() {
   const zh = language === "zh";
 
   return (
-    <div className="flex flex-col gap-24 pb-20 overflow-hidden">
-      
+    <div className="flex flex-col pb-12 overflow-hidden">
+
       {/* Hero Section */}
-      <section className="relative min-h-screen snap-start flex items-center justify-center pt-16">
+      <section className="relative flex items-center justify-center pt-28 pb-14 lg:pt-36 lg:pb-24">
         {/* Background Gradients */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-[128px]" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-neon-blue/10 rounded-full blur-[128px]" />
 
-        <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center z-10">
-          <div className="space-y-6">
+        <div className="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center z-10">
+          <div className="space-y-6 min-w-0">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -144,7 +144,7 @@ export default function Home() {
                initial={{ opacity: 0 }}
                animate={{ opacity: 1 }}
                transition={{ delay: 0.5, duration: 0.8 }}
-               className="flex gap-4 pt-4"
+               className="flex flex-wrap gap-3 pt-2"
             >
               <a href="#core" className="px-6 py-3 bg-neon-cyan/10 border border-neon-cyan/50 text-neon-cyan rounded hover:bg-neon-cyan hover:text-black transition-all duration-300 font-bold tracking-wide">
                 {zh ? "进入实验室" : "ENTER THE LAB"}
@@ -159,9 +159,9 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
-            className="flex flex-col items-center justify-center gap-6"
+            className="flex flex-col items-start lg:items-center justify-center gap-6 min-w-0"
           >
-            {/* Hero Logo */}
+            {/* Hero Logo: the navbar already carries the mark on small screens */}
             <motion.div
               animate={{
                 scale: [1, 1.05, 1]
@@ -172,7 +172,7 @@ export default function Home() {
                 repeat: Infinity,
                 repeatType: "reverse"
               }}
-              className="w-32 md:w-40 aspect-square"
+              className="hidden lg:block w-40 aspect-square"
             >
                <LogoMark className="w-full h-full" />
             </motion.div>
@@ -185,39 +185,39 @@ export default function Home() {
         <motion.div 
           animate={{ y: [0, 10, 0] }} 
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-gray-500"
+          className="hidden lg:block absolute bottom-6 left-1/2 -translate-x-1/2 text-gray-500"
         >
           <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-neon-cyan to-transparent"></div>
         </motion.div>
       </section>
 
       {/* Core Section */}
-      <section id="core" className="container mx-auto px-6 py-20 min-h-screen snap-start flex flex-col justify-center">
-        <motion.h2 
+      <section id="core" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-16">
+        <motion.h2
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-orbitron font-bold text-white mb-12 flex items-center gap-4"
+          className="text-2xl md:text-3xl font-orbitron font-bold text-white mb-8 md:mb-10 flex items-center gap-3"
         >
           <span className="text-neon-cyan">00.</span> THE_CORE
         </motion.h2>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left Column: Text */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="space-y-6"
+              className="space-y-5 min-w-0"
             >
                 <div>
-                   <h3 className="text-4xl md:text-5xl font-bold font-orbitron text-white mb-2">Y.E.E</h3>
-                   <p className="text-neon-cyan font-mono text-sm tracking-widest border-l-2 border-neon-cyan pl-3">
+                   <h3 className="text-3xl md:text-5xl font-bold font-orbitron text-white mb-2">Y.E.E</h3>
+                   <p className="text-neon-cyan font-mono text-xs md:text-sm tracking-widest border-l-2 border-neon-cyan pl-3">
                      Yee’s Enhanced-intelligence Engine
                    </p>
                 </div>
-                <p className="text-xl text-gray-300 font-light leading-relaxed max-w-lg">
+                <p className="text-lg md:text-xl text-gray-300 font-light leading-relaxed max-w-lg">
                   {zh
                     ? "为超级个体打造的增强智能引擎。作为 YEE Labs 的底层智能引擎，它让 AI 成为个人能力与执行力的放大器。"
                     : "Enhanced-intelligence Engine for Super Individuals, the underlying intelligence engine by YEE Labs that turns AI into a force multiplier for individual capability and execution."}
@@ -230,7 +230,7 @@ export default function Home() {
                whileInView={{ opacity: 1, scale: 1 }}
                viewport={{ once: true }}
                transition={{ duration: 0.6, delay: 0.2 }}
-               className="flex justify-start"
+               className="flex justify-start min-w-0"
             >
                <EngineCard />
             </motion.div>
@@ -238,25 +238,25 @@ export default function Home() {
       </section>
 
       {/* Experiments Section */}
-      <section id="experiments" className="container mx-auto px-6 py-20 min-h-screen snap-start flex flex-col justify-center">
-        <motion.h2 
+      <section id="experiments" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-16">
+        <motion.h2
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-orbitron font-bold text-white mb-12 flex items-center gap-4"
+          className="text-2xl md:text-3xl font-orbitron font-bold text-white mb-8 md:mb-10 flex items-center gap-3"
         >
           <span className="text-neon-cyan">01.</span> THE_EXPERIMENTS
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {experiments.map(({ description, ...project }, index) => (
               <motion.div
                 key={project.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="h-48"
+                transition={{ delay: index * 0.05 }}
+                className="min-w-0"
               >
                 <CyberCard {...project} description={description[language]} />
               </motion.div>
@@ -265,14 +265,14 @@ export default function Home() {
       </section>
 
       {/* The Alchemist Section */}
-      <section id="about" className="container mx-auto px-6 py-20 min-h-screen snap-start flex flex-col justify-center relative">
+      <section id="about" className="container mx-auto px-6 py-14 md:py-20 scroll-mt-16 relative">
          <div className="absolute top-0 right-0 w-64 h-64 bg-neon-green/10 rounded-full blur-[100px]" />
-         
-            <motion.h2 
+
+            <motion.h2
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-orbitron font-bold text-white mb-12 flex items-center gap-4"
+              className="text-2xl md:text-3xl font-orbitron font-bold text-white mb-8 md:mb-10 flex items-center gap-3"
             >
               <span className="text-neon-cyan">02.</span> THE_ALCHEMIST
             </motion.h2>
@@ -282,16 +282,16 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="glass p-8 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center gap-8"
+              className="glass p-6 md:p-8 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center gap-6 md:gap-8"
             >
                {/* Avatar */}
-               <div className="w-32 h-32 shrink-0 rounded-full border-2 border-white/20 bg-black flex items-center justify-center">
-                 <LogoMark className="w-16 h-16" />
+               <div className="w-24 h-24 md:w-32 md:h-32 shrink-0 rounded-full border-2 border-white/20 bg-black flex items-center justify-center">
+                 <LogoMark className="w-12 h-12 md:w-16 md:h-16" />
                </div>
 
                {/* Content */}
                <div className="flex-1 text-center md:text-left space-y-4">
-                  <p className="text-xl text-white font-light">
+                  <p className="text-lg md:text-xl text-white font-light">
                     {zh ? (
                       <>资深架构师，<span className="text-neon-green font-bold">ERC-8527</span> 作者，<span className="text-neon-green font-bold">ERC-3525</span> 联合作者。</>
                     ) : (
@@ -311,7 +311,7 @@ export default function Home() {
                     )}
                   </p>
                   
-                  <div className="pt-4">
+                  <div className="pt-2">
                      <Link href="/about" className="inline-flex items-center gap-2 text-neon-cyan hover:text-neon-green transition-colors font-mono text-sm">
                        <Terminal className="w-4 h-4" />
                        <span>{zh ? "完整档案请见终端。" : "Full specs available in the Terminal."}</span>

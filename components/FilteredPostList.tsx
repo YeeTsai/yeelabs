@@ -31,7 +31,7 @@ export default function FilteredPostList({ posts, basePath, type, emptyMessage }
   });
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8 md:space-y-10">
       <AnimatePresence mode="popLayout">
         {filteredPosts.map((post) => {
           const title = post.meta.title || (language === "zh" ? "无标题" : "Untitled");
@@ -47,13 +47,13 @@ export default function FilteredPostList({ posts, basePath, type, emptyMessage }
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
               key={slugPath}
-              className="group border-l-2 border-white/10 pl-8 transition-colors hover:border-neon-cyan"
+              className="group border-l-2 border-white/10 pl-4 md:pl-8 transition-colors hover:border-neon-cyan"
             >
-              <div className="flex flex-col md:flex-row md:items-baseline gap-4 mb-2">
-                <h2 className="text-2xl font-bold font-orbitron text-white group-hover:text-neon-cyan transition-colors">
+              <div className="flex flex-col md:flex-row md:items-baseline gap-1 md:gap-4 mb-2">
+                <h2 className="text-xl md:text-2xl font-bold font-orbitron text-white group-hover:text-neon-cyan transition-colors">
                   <Link href={slugPath}>{title}</Link>
                 </h2>
-                <div className="flex items-center gap-2 font-mono text-xs text-neon-green">
+                <div className="flex shrink-0 items-center gap-2 font-mono text-xs text-neon-green">
                   {type === "library" && post.meta.author && (
                     <span className="text-white/80">{post.meta.author} •</span>
                   )}
@@ -61,11 +61,11 @@ export default function FilteredPostList({ posts, basePath, type, emptyMessage }
                 </div>
               </div>
 
-              <p className="text-gray-400 mb-4 max-w-2xl leading-relaxed">
+              <p className="text-gray-400 mb-3 max-w-2xl leading-relaxed">
                 {excerpt}
               </p>
 
-              <div className="flex gap-3 items-center">
+              <div className="flex flex-wrap gap-x-3 gap-y-1 items-center">
                 {tags.map((tag: string) => (
                   <span key={tag} className="text-xs font-mono text-gray-500">
                     #{tag}

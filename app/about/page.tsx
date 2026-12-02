@@ -16,8 +16,8 @@ export default function AboutPage() {
   const zh = language === "zh";
 
   return (
-    <div className="container mx-auto px-6 py-32">
-       <div className="max-w-4xl mx-auto space-y-16">
+    <div className="container mx-auto px-6 pt-24 pb-12 md:pt-28">
+       <div className="max-w-4xl mx-auto space-y-12">
           
           {/* Header */}
           <motion.div
@@ -25,10 +25,10 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-4"
           >
-             <h1 className="text-4xl md:text-5xl font-orbitron font-bold text-white">
+             <h1 className="text-3xl md:text-5xl font-orbitron font-bold text-white">
                <span className="text-neon-cyan">&gt;</span> SYSTEM.PROFILE
              </h1>
-             <p className="text-xl text-gray-400 font-light border-l-2 border-neon-cyan pl-4">
+             <p className="text-lg md:text-xl text-gray-400 font-light border-l-2 border-neon-cyan pl-4">
                {zh ? "完整规格与运行参数。" : "Full specifications and runtime parameters."}
              </p>
           </motion.div>
@@ -74,19 +74,19 @@ export default function AboutPage() {
           </section>
 
           {/* Tech Stack Matrix */}
-          <section className="space-y-8">
+          <section className="space-y-6">
             <h2 className="text-2xl font-bold text-white flex items-center gap-2">
                <Cpu className="w-5 h-5 text-neon-blue" /> {zh ? "模块配置" : "Module Configuration"}
              </h2>
             
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4 md:gap-6">
               {techStack.map((stack, idx) => (
                 <motion.div 
                   key={stack.category.en}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="bg-white/5 p-6 rounded-xl border border-white/10 hover:border-neon-cyan/50 transition-colors"
+                  className="bg-white/5 p-5 md:p-6 rounded-xl border border-white/10 hover:border-neon-cyan/50 transition-colors"
                 >
                   <h4 className="flex items-center gap-2 text-white font-bold mb-4">
                     <stack.icon className="w-4 h-4 text-neon-cyan" /> {stack.category[language]}

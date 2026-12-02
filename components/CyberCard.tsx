@@ -36,14 +36,14 @@ export default function CyberCard({
   return (
     <motion.div
       whileHover={{ scale: 1.02 }}
-      className={`group relative p-6 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-transparent h-full ${className}`}
+      className={`group relative p-5 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-transparent h-full ${className}`}
     >
       {/* Animated Border Gradient on Hover */}
       <div className={`absolute inset-0 rounded-xl border-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${borderColors[borderColor]}`} />
       
       <div className="relative z-10 flex flex-col h-full">
-        <div className="flex justify-between items-start mb-4">
-          <h3 className={`text-xl font-bold font-orbitron ${textColor[borderColor]}`}>
+        <div className="flex justify-between items-start gap-3 mb-3">
+          <h3 className={`text-lg font-bold font-orbitron ${textColor[borderColor]}`}>
             {title}
           </h3>
           {link && (
@@ -58,7 +58,7 @@ export default function CyberCard({
           )}
         </div>
         
-        <p className="text-gray-300 mb-6 flex-grow leading-relaxed line-clamp-2">
+        <p className="text-sm text-gray-300 mb-5 flex-grow leading-relaxed line-clamp-3">
           {description}
         </p>
         

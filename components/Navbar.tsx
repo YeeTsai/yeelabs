@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { clsx } from "clsx";
-import { Terminal } from "lucide-react";
+import { useState } from "react";
+import { Menu, Terminal, X } from "lucide-react";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
@@ -20,12 +21,13 @@ const navItems = [
 export default function Navbar() {
   const pathname = usePathname();
   const { language } = useLanguage();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav className="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-black/50 border-b border-white/10">
       <div className="container mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
+        <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 group">
           <LogoMark className="w-6 h-6" />
           <span className="font-orbitron font-bold text-xl tracking-wider text-white group-hover:text-neon-cyan transition-colors">
             YEE LABS
@@ -71,7 +73,51 @@ export default function Navbar() {
 
           <LanguageSwitcher />
         </div>
+
+        {/* Mobile Controls */}
+        <div className="flex md:hidden items-center gap-2">
+          <LanguageSwitcher />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="ml-1 p-2 -mr-2 text-gray-300 hover:text-white transition-colors"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div id="mobile-menu" className="md:hidden border-t border-white/10 bg-background/95 backdrop-blur-md">
+          <div className="container mx-auto px-6 py-2 flex flex-col">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                href={item.path}
+                // Close on every tap: "/#about" from "/" does not change the pathname.
+                onClick={() => setMenuOpen(false)}
+                className={clsx(
+                  "py-3 text-base font-medium border-b border-white/5 transition-colors",
+                  pathname === item.path ? "text-neon-cyan" : "text-gray-300 hover:text-white"
+                )}
+              >
+                {item.name[language]}
+              </Link>
+            ))}
+            <Link
+              href="/about"
+              onClick={() => setMenuOpen(false)}
+              className="py-3 flex items-center gap-2 font-mono text-sm text-gray-400 hover:text-neon-green transition-colors"
+            >
+              <Terminal className="w-4 h-4" /> whoami
+            </Link>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }
