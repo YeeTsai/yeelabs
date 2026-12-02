@@ -52,9 +52,10 @@ const experiments = [
     borderColor: "green" as const
   },
   {
-    title: "SpellingQueen",
-    description: "English word lists for any topic, spelled the way your exam wants them. Not public yet.",
-    tags: ["English", "Spelling", "Exam Prep", "Coming Soon"],
+    title: "Spelling Assistant",
+    description: "English spelling dictation and vocabulary practice, with word lists for any topic.",
+    link: "https://spelling.yeelabs.ai",
+    tags: ["English", "Spelling", "Exam Prep", "Invite Only"],
     borderColor: "blue" as const
   }
 /*
